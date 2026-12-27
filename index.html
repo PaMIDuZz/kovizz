@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KoViZzz >The Hacker< - Cybersecurity Enthusiast Portfolio | SLHH Member from Sri Lanka">
+    <meta name="author" content="Kovida Kaushalya (KoViZzz)">
+    <meta name="theme-color" content="#050505">
+    <title>KoViZzz &gt;The Hacker&lt;</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    
+    <!-- Google Fonts - Hacker inspired -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-terminal">
+                <span class="prompt">root@kovizzz:~$</span>
+                <span class="loader-text" id="loaderText"></span>
+                <span class="cursor-blink">_</span>
+            </div>
+            <div class="loader-bar">
+                <div class="loader-progress" id="loaderProgress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor (Desktop) -->
+    <div class="custom-cursor" id="customCursor"></div>
+    <div class="custom-cursor-follower" id="cursorFollower"></div>
+
+    <!-- Matrix Rain Canvas -->
+    <canvas id="matrixCanvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <span class="logo-bracket">&gt;</span>
+                <span class="logo-text">KoViZzz</span>
+                <span class="logo-bracket">&lt;</span>
+            </a>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#profile" class="nav-link">Profile</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#journey" class="nav-link">Journey</a></li>
+                <li><a href="#friends" class="nav-link">Friends</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-left">
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text">ONLINE</span>
+                </div>
+                
+                <h1 class="hero-name">
+                    <span class="glitch" data-text="KOVIDA KAUSHALYA">KOVIDA KAUSHALYA</span>
+                </h1>
+                
+                <div class="hero-username">
+                    <span class="username-prefix">&gt;</span>
+                    <span class="typing-text" id="typingUsername"></span>
+                    <span class="typing-cursor">|</span>
+                </div>
+                
+                <h2 class="hero-title">THE HACKER <span class="neon-bracket">&lt;</span></h2>
+                
+                <p class="hero-subtitle">SLHH MEMBER | CYBERSECURITY ENTHUSIAST</p>
+                
+                <p class="hero-quote">"Think Smart. Code Hard. Stay Anonymous."</p>
+                
+                <div class="hero-buttons">
+                    <a href="#about" class="btn btn-primary">
+                        <span>Explore Portfolio</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <span>Contact Me</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-right">
+                <div class="profile-card glass">
+                    <div class="profile-image-container">
+                        <img src="assets/kovizzz-profile.jpg" alt="KoViZzz Profile" id="mainProfileImg" class="profile-img">
+                        <label for="mainProfileUpload" class="upload-overlay" title="Click to replace photo">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                            <span>Replace Photo</span>
+                        </label>
+                        <input type="file" id="mainProfileUpload" accept="image/*" hidden>
+                    </div>
+                    <div class="profile-info">
+                        <h3>KoViZzz</h3>
+                        <p>Beginner Hacker</p>
+                        <div class="profile-badge">SLHH Member</div>
+                    </div>
+                </div>
+                
+                <!-- Animated Terminal -->
+                <div class="terminal glass">
+                    <div class="terminal-header">
+                        <div class="terminal-buttons">
+                            <span class="term-btn red"></span>
+                            <span class="term-btn yellow"></span>
+                            <span class="term-btn green"></span>
+                        </div>
+                        <span class="terminal-title">kovizzz@slhh:~</span>
+                    </div>
+                    <div class="terminal-body" id="terminalBody">
+                        <div class="terminal-line">
+                            <span class="prompt">$</span>
+                            <span class="command" id="termCommand"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span>Scroll Down</span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">&lt;about&gt;</span>
+                <h2 class="section-title">WHO AM I?</h2>
+                <div class="title-line"></div>
+            </div>
+            
+            <div class="about-grid">
+                <div class="about-card glass reveal">
+                    <div class="card-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <h3>Name</h3>
+                    <p>KOVIDA KAUSHALYA</p>
+                </div>
+                
+                <div class="about-card glass reveal">
+                    <div class="card-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="8.5" cy="7" r="4"/>
+                            <line x1="20" y1="8" x2="20" y2="14"/>
+                            <line x1="23" y1="11" x2="17" y2="11"/>
+                        </svg>
+                    </div>
+                    <h3>Username</h3>
+                    <p>KoViZzz</p>
+                </div>
+                
+                <div class="about-card glass reveal">
+                    <div class="card-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <h3>Organization</h3>
+                    <p>SLHH Member</p>
+                </div>
+                
+                <div class="about-card glass reveal">
+                    <div class="card-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21"/>
+                            <line x1="12" y1="17" x2="12" y2="21"/>
+                        </svg>
+                    </div>
+                    <h3>Profession</h3>
+                    <p>Beginner Hacker / Developer</p>
+                </div>
+            </div>
+            
+            <div class="about-description glass reveal">
+                <p>I am <span class="highlight">KoViZzz</span>, a beginner cybersecurity enthusiast and developer from Sri Lanka. I am passionate about programming, cybersecurity, ethical hacking, and exploring modern technologies. My journey is focused on learning, building skills, and improving every day.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hacker Profile Section -->
+    <section id="profile" class="section profile-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">&lt;identity&gt;</span>
+                <h2 class="section-title">HACKER PROFILE</h2>
+                <div class="title-line"></div>
+            </div>
+            
+            <div class="identity-card glass reveal">
+                <div class="identity-header">
+                    <div class="identity-avatar">
+                        <img src="assets/kovizzz-profile.jpg" alt="KoViZzz" id="identityProfileImg">
+                    </div>
+                    <div class="identity-title">
+                        <h3>ACCESS GRANTED</h3>
+                        <p>Identity Verification Complete</p>
+                    </div>
+                </div>
+                
+                <div class="identity-body">
+                    <div class="identity-row">
+                        <span class="label">USERNAME</span>
+                        <span class="value neon">KoViZzz</span>
+                    </div>
+                    <div class="identity-row">
+                        <span class="label">REAL NAME</span>
+                        <span class="value">KOVIDA KAUSHALYA</span>
+                    </div>
+                    <div class="identity-row">
+                        <span class="label">GROUP</span>
+                        <span class="value">SLHH Member</span>
+                    </div>
+                    <div class="identity-row">
+                        <span class="label">HACKER LEVEL</span>
+                        <span class="value neon">BEGINNER</span>
+                    </div>
+                    <div class="identity-row">
+                        <span class="label">ROLE</span>
+                        <span class="value">Cybersecurity Enthusiast</span>
+                    </div>
+                    <div class="identity-row">
+                        <span class="label">STATUS</span>
+                        <span class="value status-active">
+                            <span class="pulse"></span>
+                            Learning & Developing
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="progress-section">
+                    <div class="progress-label">
+                        <span>BEGINNER LEVEL PROGRESS</span>
+                        <span class="progress-percent" id="levelProgress">35%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="levelBar" style="width: 35%"></div>
+                    </div>
+                    <p class="progress-note">Currently building foundational skills in cybersecurity</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section skills">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">&lt;skills&gt;</span>
+                <h2 class="section-title">MY TECH STACK</h2>
+                <div class="title-line"></div>
+            </div>
+            
+            <div class="skills-grid" id="skillsGrid">
+                <!-- Skills will be rendered by JavaScript for easy editing -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Journey Section -->
+    <section id="journey" class="section journey">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">&lt;roadmap&gt;</span>
+                <h2 class="section-title">MY HACKING JOURNEY</h2>
+                <div class="title-line"></div>
+            </div>
+            
+            <div class="roadmap">
+                <div class="roadmap-levels">
+                    <div class="level active" data-level="beginner">
+                        <div class="level-dot"></div>
+                        <span>BEGINNER</span>
+                    </div>
+                    <div class="level" data-level="intermediate">
+                        <div class="level-dot"></div>
+                        <span>INTERMEDIATE</span>
+                    </div>
+                    <div class="level" data-level="advanced">
+                        <div class="level-dot"></div>
+                        <span>ADVANCED</span>
+                    </div>
+                    <div class="level" data-level="expert">
+                        <div class="level-dot"></div>
+                        <span>EXPERT</span>
+                    </div>
+                </div>
+                
+                <div class="roadmap-content glass reveal">
+                    <h3>Current Focus: <span class="neon">BEGINNER</span></h3>
+                    <p class="roadmap-intro">Learning goals and topics currently being explored. These are active learning areas — not completed certifications.</p>
+                    
+                    <div class="topics-grid">
+                        <div class="topic-card">
+                            <div class="topic-icon">🌐</div>
+                            <h4>Computer Networking</h4>
+                            <p>Understanding protocols, TCP/IP, OSI model, and network fundamentals</p>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-icon">🐧</div>
+                            <h4>Linux Fundamentals</h4>
+                            <p>Command line mastery, file systems, permissions, and system administration</p>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-icon">🐍</div>
+                            <h4>Python Programming</h4>
+                            <p>Scripting, automation, and building security tools</p>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-icon">🔒</div>
+                            <h4>Web Security Fundamentals</h4>
+                            <p>OWASP basics, common vulnerabilities, and secure coding practices</p>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-icon">⚔️</div>
+                            <h4>Ethical Hacking Fundamentals</h4>
+                            <p>Reconnaissance, scanning, and introductory penetration testing concepts</p>
+                        </div>
+                        <div class="topic-card">
+                            <div class="topic-icon">🛡️</div>
+                            <h4>Cybersecurity Concepts</h4>
+                            <p>CIA triad, threat models, risk management, and defensive strategies</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Friends Section -->
+    <section id="friends" class="section friends">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">&lt;network&gt;</span>
+                <h2 class="section-title">MY CYBER FRIENDS</h2>
+                <div class="title-line"></div>
+            </div>
+            
+            <div class="friends-grid">
+                <!-- Friend 01: DoWnZz -->
+                <div class="friend-card glass reveal">
+                    <div class="friend-image-container">
+                        <img src="assets/downzz-profile.jpg" alt="DoWnZz" id="friend1Img" class="friend-img">
+                        <label for="friend1Upload" class="upload-overlay small" title="Replace photo">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                        </label>
+                        <input type="file" id="friend1Upload" accept="image/*" hidden>
+                    </div>
+                    <div class="friend-info">
+                        <h3 class="friend-name">DoWnZz</h3>
+                        <p class="friend-role">HatHAcker & Developer</p>
+                        <a href="https://downzz.page.gd/" target="_blank" rel="noopener noreferrer" class="friend-link">
+                            <span>Visit Website</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                <polyline points="15 3 21 3 21 9"/>
+                                <line x1="10" y1="14" x2="21" y2="3"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Friend 02: KoViZzz (self card as specified) -->
+                <div class="friend-card glass reveal">
+                    <div class="friend-image-container">
+                        <img src="assets/kovizzz-profile.jpg" alt="KoViZzz" id="friend2Img" class="friend-img">
+                        <label for="friend2Upload" class="upload-overlay small" title="Replace photo">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                        </label>
+                        <input type="file" id="friend2Upload" accept="image/*" hidden>
+                    </div>
+                    <div class="friend-info">
+                        <h3 class="friend-name">KoViZzz</h3>
+                        <p class="friend-role">SLHH Member</p>
+                        <span class="friend-badge">That's Me</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section projects">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">&lt;projects&gt;</span>
+                <h2 class="section-title">MY PROJECTS</h2>
+                <div class="title-line"></div>
+            </div>
+            
+            <div class="projects-grid" id="projectsGrid">
+                <!-- Projects rendered by JS for easy editing -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">&lt;contact&gt;</span>
+                <h2 class="section-title">CONNECT WITH ME</h2>
+                <div class="title-line"></div>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-card glass reveal">
+                    <div class="contact-icon whatsapp">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                    </div>
+                    <h3>WhatsApp</h3>
+                    <p class="contact-value" id="phoneNumber">0768350025</p>
+                    <div class="contact-actions">
+                        <a href="https://wa.me/94768350025" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                            Message on WhatsApp
+                        </a>
+                        <button class="btn btn-secondary btn-sm" onclick="copyToClipboard('0768350025', this)">
+                            Copy Number
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="contact-card glass reveal">
+                    <div class="contact-icon email">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                    </div>
+                    <h3>Email</h3>
+                    <p class="contact-value" id="emailAddress">kovidakaushalya@gmail.com</p>
+                    <div class="contact-actions">
+                        <a href="mailto:kovidakaushalya@gmail.com" class="btn btn-primary btn-sm">
+                            Send Email
+                        </a>
+                        <button class="btn btn-secondary btn-sm" onclick="copyToClipboard('kovidakaushalya@gmail.com', this)">
+                            Copy Email
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-bracket">&gt;</span>
+                    <span class="logo-text">KoViZzz</span>
+                    <span class="logo-bracket">&lt;</span>
+                    <span class="footer-subtitle">The Hacker</span>
+                </div>
+                <p class="footer-text">Designed &amp; Develop By DoWnZz</p>
+                <p class="footer-copy">© 2027 DoWnZz. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
